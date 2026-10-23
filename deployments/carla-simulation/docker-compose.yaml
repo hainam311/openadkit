@@ -18,6 +18,10 @@ services:
       vehicle_model:=${VEHICLE_MODEL}
 
   planning:
+    volumes:
+      # Speed cap override: max_vel in this copy replaces the image default
+      # (4.17 m/s). Edit config/planning-common.param.yaml, then restart.
+      - ./config/planning-common.param.yaml:/opt/autoware/autoware_launch/share/autoware_launch/config/planning/scenario_planning/common/common.param.yaml:ro
     depends_on:
       - map
       - localization
