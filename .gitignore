@@ -50,3 +50,6 @@ capture/
 # Local deployment overrides and runtime state
 deployments/*/config.local.env
 deployments/*/.cache/
+
+# Server-specific values for the remote-server guides (see .env.example)
+.env
