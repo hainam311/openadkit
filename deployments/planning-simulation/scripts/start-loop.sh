@@ -5,7 +5,7 @@
 # Scripts are copied into the autoware-map container under /opt/oak-drive.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-c=autoware-map
+c=${OAK_MAP_CTR:-autoware-map}  # container that runs the scripts
 map=/autoware_map/lanelet2_map.osm
 legs=(
   "144,114,134,136,126,120,118,143:106"
